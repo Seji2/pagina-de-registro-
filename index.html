@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registro Escuela Digital</title>
+<link rel="icon" type="image/png" sizes="32x32" href="icono pagina.png">
+
+<style>
+*{
+  box-sizing: border-box;
+  margin:0;
+  padding:0;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+  display:flex;
+  height:100vh;
+}
+.icono{
+  width: 80px;       /* controla tamaño */
+  height: 80px;      /* fuerza proporción */
+  object-fit: contain;
+  margin-bottom: 10px;
+}
+/* LADO IZQUIERDO */
+.izquierda{
+  width:50%;
+  background:#53006e;
+  color:white;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:30px;
+  text-align:center;
+}
+
+.izquierda img{
+  width:80%;
+  margin-top:20px;
+  border-radius:10px;
+}
+
+/* LADO DERECHO */
+.derecha{
+  width:50%;
+  background:#f4f4f4;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+form{
+  width:70%;
+}
+
+form h2{
+  text-align:center;
+  margin-bottom:20px;
+}
+
+input, select{
+  width:100%;
+  padding:10px;
+  margin:8px 0;
+  border:1px solid #b4c3c9;
+  border-radius:5px;
+}
+
+button{
+  width:100%;
+  padding:10px;
+  background:#9b2d4a;
+  color:white;
+  border:none;
+  border-radius:5px;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#1f7039;
+}
+button {
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+@media (max-width: 768px){
+
+  body{
+    flex-direction: column;
+    height: auto;
+  }
+
+  .izquierda, .derecha{
+    width: 100%;
+    height: auto;
+  }
+
+  .izquierda{
+    padding: 20px;
+  }
+
+  .izquierda img{
+    width: 100%;
+    margin-top: 15px;
+  }
+
+  form{
+    width: 90%;
+    padding: 20px 0;
+  }
+
+  input, select, button{
+    font-size: 16px;
+  }
+
+}
+@media (max-width: 768px){
+  h1{
+    font-size: 24px;
+  }
+
+  p{
+    font-size: 14px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="izquierda">
+  <img src="https://cdn-icons-png.flaticon.com/512/2995/2995620.png" class="icono">
+  <h1>Escuela Digital</h1>
+  <p>Formando profesionales en tecnología, diseño y desarrollo digital.</p>
+
+  <img src="https://img.freepik.com/foto-gratis/groupo-cuatro-amigos-adolescentes-pasando-rato-escuela-secundaria_662251-1992.jpg?semt=ais_hybrid&w=740&q=80" alt="estudiantes">
+</div>
+
+<div class="derecha">
+  <form id="formulario">
+    <h2>Formulario de Registro</h2>
+
+    <input type="text" name="nombre" placeholder="Nombre" required>
+    <input type="text" name="apellidos" placeholder="Apellidos" required>
+    <input type="tel" name="telefono" pattern="[0-9]+" required>
+    <input type="email" name="correo" placeholder="Correo" required>
+
+    <select name="carrera" required>
+      <option value="">Selecciona una carrera</option>
+      <option>Diseño Gráfico Digital</option>
+      <option>Programación Web</option>
+      <option>Marketing Digital</option>
+      <option>Animación Digital</option>
+    </select>
+
+    <button type="submit">Enviar Registro</button>
+  </form>
+</div>
+
+<script>
+const form = document.getElementById("formulario");
+
+form.addEventListener("submit", function(e){
+  e.preventDefault();
+
+  const datos = {
+    nombre: form.nombre.value,
+    apellidos: form.apellidos.value,
+    telefono: form.telefono.value,
+    correo: form.correo.value,
+    carrera: form.carrera.value
+  };
+
+  fetch("https://script.google.com/macros/s/AKfycbyLBDQAh2gZtuRxeZKdRgMbayraMBuA8dkHEEtjFSGmIgPYcQmZOjLDqsCc_L_7C_YEBw/exec", {
+  method: "POST",
+  mode: "no-cors",
+  body: JSON.stringify(datos)
+})
+.then(() => {
+  alert("Registro enviado correctamente ✨");
+  form.reset();
+})
+.catch(() => {
+  alert("Error al enviar 😢");
+});
+});
+</script>
+
+</body>
+</html>
